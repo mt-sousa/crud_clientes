@@ -1,0 +1,10 @@
+INSERT INTO tb_client (name, cpf, income, birth_date, children) VALUES ('Ana Beatriz Souza', '111.222.333-01', 4200.00, '1992-05-14', 1);
+INSERT INTO tb_client (name, cpf, income, birth_date, children) VALUES ('Carlos Eduardo Lima', '111.222.333-02', 7850.50, '1985-11-23', 2);
+INSERT INTO tb_client (name, cpf, income, birth_date, children) VALUES ('Mariana Oliveira Costa', '111.222.333-03', 3100.00, '1998-02-08', 0);
+INSERT INTO tb_client (name, cpf, income, birth_date, children) VALUES ('Rafael Henrique Alves', '111.222.333-04', 12500.00, '1980-07-19', 3);
+INSERT INTO tb_client (name, cpf, income, birth_date, children) VALUES ('Juliana Ferreira Santos', '111.222.333-05', 5400.75, '1995-09-03', 1);
+INSERT INTO tb_client (name, cpf, income, birth_date, children) VALUES ('Lucas Gabriel Rocha', '111.222.333-06', 2650.00, '2001-01-27', 0);
+INSERT INTO tb_client (name, cpf, income, birth_date, children) VALUES ('Fernanda Ribeiro Martins', '111.222.333-07', 8900.00, '1988-12-11', 2);
+INSERT INTO tb_client (name, cpf, income, birth_date, children) VALUES ('Bruno Henrique Pereira', '111.222.333-08', 4750.25, '1991-04-30', 0);
+INSERT INTO tb_client (name, cpf, income, birth_date, children) VALUES ('Camila Rodrigues Gomes', '111.222.333-09', 6300.00, '1994-06-17', 1);
+INSERT INTO tb_client (name, cpf, income, birth_date, children) VALUES ('Thiago Augusto Carvalho', '111.222.333-10', 15200.00, '1979-10-05', 2);
