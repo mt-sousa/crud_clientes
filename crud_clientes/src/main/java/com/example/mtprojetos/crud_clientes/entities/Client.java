@@ -33,7 +33,6 @@ public class Client {
     }
 
     //Metodos Get e Set
-
     public Long getId() {
         return id;
     }
