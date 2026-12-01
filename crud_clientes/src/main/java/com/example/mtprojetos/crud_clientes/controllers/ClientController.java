@@ -2,6 +2,7 @@ package com.example.mtprojetos.crud_clientes.controllers;
 
 import com.example.mtprojetos.crud_clientes.dto.ClientDTO;
 import com.example.mtprojetos.crud_clientes.services.ClientService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -14,6 +15,9 @@ import java.net.URI;
 @RestController //Anotação marca a classe como um controlador onde cada metodo retorna um domínio de objeto em vez de uma vista.
 @RequestMapping(value = "/clients") //Define que todas as requisições que chegam para a rota /clients serão tratadas por este controlador.
 public class ClientController {
+
+
+//---------------- GET - BUSCAR INFORMAÇÕES ----------------\\
 
     @Autowired //Injeção de dependência automática pelo Spring.
     private ClientService service;
@@ -35,7 +39,7 @@ public class ClientController {
 //---------------- POST - INSERIR NOVAS INFORMAÇÕES ----------------\\
 
     @PostMapping //Metodo responde a requisições POST na URL especificada em "@RequestMapping".
-    public ResponseEntity<ClientDTO> insert(@RequestBody ClientDTO dto){
+    public ResponseEntity<ClientDTO> insert(@Valid @RequestBody ClientDTO dto){
         dto = service.insert(dto);
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(dto.getId()).toUri();
         return ResponseEntity.created(uri).body(dto);
@@ -44,7 +48,7 @@ public class ClientController {
 //---------------- PUT - ATUALIZA INFORMAÇÕES ----------------\\
 
     @PutMapping(value = "/{id}")
-    public ResponseEntity<ClientDTO> update(@PathVariable Long id, @RequestBody ClientDTO dto){
+    public ResponseEntity<ClientDTO> update(@PathVariable Long id, @Valid @RequestBody ClientDTO dto){
         dto = service.update(id,dto);
         return ResponseEntity.ok(dto);
     }

@@ -2,6 +2,9 @@ package com.example.mtprojetos.crud_clientes.dto;
 
 import com.example.mtprojetos.crud_clientes.entities.Client;
 import jakarta.persistence.Column;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 
@@ -9,10 +12,12 @@ public class ClientDTO {
 
     //Atributos
     private Long id;
+    @NotBlank(message = "Campo obrigatório. Não pode ser vazio.")
     private String name;
     private String cpf;
     private Double income;
     @Column(columnDefinition = "TIMESTAMP WITHOUT TIME ZONE")
+    @PastOrPresent(message = "Data de nascimento inválida. Não pode ser data futura.")
     private LocalDate birthDate;
     private Integer children;
 
