@@ -8,7 +8,6 @@ import java.time.LocalDate;
 @Table(name = "tb_client")
 public class Client {
 
-    //Atributos
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -19,10 +18,8 @@ public class Client {
     private LocalDate birthDate;
     private Integer children;
 
-    //Construtor vazio
     public Client(){}
 
-    //Construtor com parâmetros
     public Client(Long id, String name, String cpf, Double income, LocalDate birthDate, Integer children) {
         this.id = id;
         this.name = name;
@@ -32,7 +29,6 @@ public class Client {
         this.children = children;
     }
 
-    //Metodos Get e Set
     public Long getId() {
         return id;
     }

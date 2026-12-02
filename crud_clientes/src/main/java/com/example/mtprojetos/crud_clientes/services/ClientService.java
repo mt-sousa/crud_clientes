@@ -25,15 +25,14 @@ public class ClientService {
 // Metodo para localizar um cliente pelo ID.
     @Transactional(readOnly = true) //Anotação para definir as características da transação. No caso, somente leitura.
     public ClientDTO findByID(Long id){
-        //"findById(Long id)" = recupera um produto específico pelo seu ID. "get()" extraí o produto, se presente.
-        Client client = repository.findById(id).orElseThrow( //Lança uma exceção caso não encontre o ID informado.
-                () -> new ResourceNotFoundException("Cliente inexistente."));
-        return new ClientDTO(client); //O cliente recuperado é então convertido em um ProductDTO
+        Client client = repository.findById(id).orElseThrow( //"findById(Long id)" = recupera um produto específico pelo seu ID. "get()" extraí o produto, se presente.
+                () -> new ResourceNotFoundException("Cliente inexistente.")); // "orElseThrow" = Lança uma exceção caso não encontre o ID informado.
+        return new ClientDTO(client); //O cliente recuperado é então convertido em um ClientDTO
     }
 
 // Metodo para busca paginada(vários clientes).
     @Transactional(readOnly = true)
-    public Page<ClientDTO> findAll(Pageable pageable){ // "findAll" busca todos os produtos. O objeto "Pageable" é um parâmetro que contém informações sobre a paginação e ordenação.
+    public Page<ClientDTO> findAll(Pageable pageable){ // "findAll" busca todos os clientes. O objeto "Pageable" é um parâmetro que contém informações sobre a paginação e ordenação.
         Page<Client> result = repository.findAll(pageable);
         return result.map(x -> new ClientDTO(x));
     }
@@ -51,8 +50,8 @@ public class ClientService {
     @Transactional
     public ClientDTO update(Long id, ClientDTO dto){
         try{
-            Client entity = repository.getReferenceById(id); // "getReferenceById" busca uma referência à entidade Product com o ID fornecido.
-            copyDtoToEntity(dto, entity); // Copia os dados de um ProductDTO para a entidade Product.
+            Client entity = repository.getReferenceById(id); // "getReferenceById" busca uma referência à entidade Client com o ID fornecido.
+            copyDtoToEntity(dto, entity); // Copia os dados de um ClientDTO para a entidade Product.
             entity = repository.save(entity);
             return new ClientDTO(entity);
         }

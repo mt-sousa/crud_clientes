@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import java.time.Instant;
 
-@ControllerAdvice//Esta classe é um conselheiro de controladores.
+@ControllerAdvice
 public class ControllerExceptionHandler {
 
     @ExceptionHandler(ResourceNotFoundException.class) //Especifica que o metodo abaixo deve ser invocado para tratar exceções do tipo "ResourceNotFoundException".
